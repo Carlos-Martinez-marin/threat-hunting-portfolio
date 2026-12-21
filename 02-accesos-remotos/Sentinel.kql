@@ -1,0 +1,24 @@
+// Propuesta para SecurityEvent en Microsoft Sentinel. Pendiente de ejecución en una instancia real.
+// Verificar que TargetDomainName, TargetUserName e IpAddress estén poblados en el conector.
+let Base = SecurityEvent
+| where TimeGenerated > ago(1d) - 10m
+| where EventID in (4624, 4625) and LogonType == 10
+| where isnotempty(Computer) and isnotempty(TargetDomainName)
+    and isnotempty(TargetUserName) and isnotempty(IpAddress) and IpAddress != "-"
+    and isnotempty(EventRecordId)
+| project T=TimeGenerated, Host=tolower(Computer), Domain=tolower(TargetDomainName),
+          User=tolower(TargetUserName), IP=tolower(IpAddress), Id=EventRecordId, EventID
+| summarize arg_max(T, *) by Host, Id;
+let F = Base
+| where EventID == 4625
+| project Host, Domain, User, IP, FailTime=T, FailId=Id;
+let S = Base
+| where EventID == 4624 and T > ago(1d)
+| project Host, Domain, User, IP, SuccessTime=T, SuccessId=Id;
+S
+| join kind=inner F on Host, Domain, User, IP
+| where FailTime < SuccessTime and FailTime >= SuccessTime - 10m
+| summarize FailureCount=count(), FailureIds=make_set(FailId, 1000)
+    by Host, Domain, User, IP, SuccessTime, SuccessId
+| where FailureCount >= 3
+| order by SuccessTime asc
