@@ -1,3 +1,7 @@
+![Threat Hunting](cabecera.svg)
+
+[![Pruebas automáticas](https://github.com/Carlos-Martinez-marin/threat-hunting-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/Carlos-Martinez-marin/threat-hunting-portfolio/actions/workflows/tests.yml)
+
 # Threat Hunting Portfolio
 
 Dos investigaciones reproducibles para aprender análisis defensivo. Incluyen hipótesis, consultas, pruebas y límites de la evidencia. Se han preparado con asistencia de IA y revisión mediante pruebas locales. No representan incidentes de clientes ni experiencia profesional acreditada.
