@@ -1,0 +1,21 @@
+name: Pruebas de los casos
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validar el caso de procesos
+        shell: pwsh
+        run: ./01-procesos-windows/Probar.ps1
+      - name: Validar el caso de accesos
+        run: python3 -m unittest discover -s 02-accesos-remotos -p "test_*.py" -v
