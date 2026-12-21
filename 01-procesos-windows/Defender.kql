@@ -1,0 +1,10 @@
+// Propuesta para Microsoft Defender XDR. Requiere acceso a DeviceProcessEvents.
+// No ejecutada en un entorno Defender durante la preparacion del proyecto.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where ActionType == "ProcessCreated"
+| where (FileName =~ "net.exe" and InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe"))
+    or (FileName =~ "net1.exe" and InitiatingProcessFileName =~ "net.exe")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine,
+          InitiatingProcessFileName, ProcessId, InitiatingProcessId
+| order by Timestamp asc
