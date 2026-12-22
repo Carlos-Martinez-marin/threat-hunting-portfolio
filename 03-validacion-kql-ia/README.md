@@ -1,16 +1,23 @@
-# 03 · Validar una consulta KQL asistida por IA
+# 03 · Validación de KQL asistida por IA
 
-Laboratorio educativo con telemetría **sintética** que imita campos de Microsoft Defender. La pregunta es qué conexiones registradas como exitosas en el puerto 443 se pueden atribuir a una instancia concreta de PowerShell.
+El laboratorio correlaciona telemetría sintética de procesos y red con campos inspirados en Microsoft Defender XDR. El alcance son conexiones exitosas al puerto 443 atribuidas a una instancia registrada de PowerShell.
 
-El caso incluye reutilización de PID, campos vacíos, un proceso en otro dispositivo y un evento anterior al inicio del proceso. Una coincidencia de nombre, puerto o IP no demuestra exfiltración ni intención maliciosa.
+## Datos y alcance
 
-El filtro por nombre localiza candidatos. Para verificar la identidad del ejecutable harían falta datos adicionales, como ruta y firma.
+Los CSV incluyen reutilización de PID, identificadores ausentes, dispositivos distintos y una conexión anterior al inicio del proceso. Un nombre, puerto o IP no demuestra la identidad del ejecutable ni una exfiltración.
 
-## Cómo practicar
+## Consultas y revisión
 
-1. Lee [Ejercicio.md](Ejercicio.md) y revisa la propuesta de la IA antes de consultar la revisión.
-2. Inspecciona los dos CSV de datos y explica qué eventos deberían coincidir.
-3. Ejecuta las pruebas desde esta carpeta con Python 3.
+| Archivo | Función |
+|---|---|
+| [01_propuesta_ia.kql](consultas/01_propuesta_ia.kql) | Propuesta inicial de IA simulada, conservada para contrastar sus limitaciones. |
+| [02_revision.kql](consultas/02_revision.kql) | Revisión de la correlación por identificador de instancia y dispositivo. |
+| [03_laboratorio.kql](consultas/03_laboratorio.kql) | Consulta autocontenida con datos sintéticos y ventanas fijas. |
+| [Criterios-validacion.md](Criterios-validacion.md) | Criterios, resultados de referencia y límites. |
+
+## Reproducción
+
+Desde esta carpeta con Python 3
 
 ~~~sh
 python -m unittest -v
@@ -18,21 +25,17 @@ python referencia.py
 python generar_lab.py --check
 ~~~
 
-4. Compara tu razonamiento con [consultas/02_revision.kql](consultas/02_revision.kql) y el laboratorio autocontenido [consultas/03_laboratorio.kql](consultas/03_laboratorio.kql). Para ejecutar KQL puedes usar un entorno Kusto autorizado, como el clúster público de muestras de Azure Data Explorer. Microsoft exige iniciar sesión y no exige una suscripción de Azure para ese clúster.
-5. Registra qué cambiaste, qué resultados esperabas y qué límites quedan.
+El modelo Python sirve de referencia independiente de KQL. Las siete pruebas locales comprueban esa implementación y el último comando verifica que el archivo KQL generado coincide con sus fuentes. Ninguno ejecuta KQL.
 
-## Alcance de las pruebas
+La consulta autocontenida puede ejecutarse en un entorno Kusto autorizado. La adaptación a Defender requiere tablas, permisos y comprobación del esquema. Ninguna consulta se ha ejecutado en Defender o Sentinel.
 
-Las pruebas de Python comprueban una implementación de referencia y la generación del archivo de muestra. **No ejecutan KQL ni sustituyen las pruebas en Defender**. La consulta de Defender requiere tablas, permisos y telemetría reales. Las ventanas temporales pueden dejar fuera procesos antiguos. Comprueba los campos y tipos en el esquema de tu entorno.
+## Procedencia y límites
 
-La referencia de Python usa todos los registros de la muestra. Todos están dentro de las ventanas fijas del laboratorio.
-
-El ejercicio y el código se prepararon con asistencia de IA. Los datos no proceden de una organización ni representan incidentes reales. Falta la resolución individual del alumno.
+El escenario y la propuesta inicial de IA son simulados. El código y la documentación se prepararon con asistencia de IA. La muestra no contiene incidentes de clientes. Las ventanas temporales pueden excluir procesos antiguos y la correlación no determina el contenido del tráfico.
 
 ## Referencias
 
 - [Esquema de procesos](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table)
 - [Esquema de red](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table)
-- [Identificadores y buenas prácticas](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-best-practices)
-- [Entorno gratuito de muestras Kusto](https://learn.microsoft.com/en-us/azure/data-explorer/web-ui-samples-query)
-- [Límites de ConnectionSuccess](https://learn.microsoft.com/en-us/defender-endpoint/network-protection)
+- [Buenas prácticas](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-best-practices)
+- [Entorno de muestras Kusto](https://learn.microsoft.com/en-us/azure/data-explorer/web-ui-samples-query)
