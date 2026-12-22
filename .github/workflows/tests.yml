@@ -19,3 +19,7 @@ jobs:
         run: ./01-procesos-windows/Probar.ps1
       - name: Validar el caso de accesos
         run: python3 -m unittest discover -s 02-accesos-remotos -p "test_*.py" -v
+      - name: Validar el caso de consultas
+        run: |
+          python3 -m unittest discover -s 03-validacion-kql-ia -p "test_*.py" -v
+          python3 03-validacion-kql-ia/generar_lab.py --check
