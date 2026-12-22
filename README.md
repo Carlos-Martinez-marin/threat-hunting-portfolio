@@ -15,6 +15,11 @@ Dos investigaciones sobre telemetría de Windows. Cada caso plantea una hipótes
 | [01 · Procesos Windows](01-procesos-windows/README.md) | 884 eventos de una simulación pública de OTRF. Dos relaciones de procesos cumplen el filtro. | El extracto no incluye comandos, equipo ni usuario. Hace falta contexto para evaluar la intención. |
 | [02 · Accesos remotos](02-accesos-remotos/README.md) | Dos secuencias candidatas en datos sintéticos. Una tiene una explicación administrativa definida en el escenario. | Comprobar origen, autorización y actividad posterior en el caso sin resolver. |
 
+## Decisiones de análisis
+
+- **Procesos Windows** · Las dos coincidencias comparten nombres de proceso y son cercanas en el tiempo. Falta el identificador de instancia del padre para confirmar un único árbol. El [informe](01-procesos-windows/Informe.md) detalla la evidencia solicitada.
+- **Accesos remotos** · WS-01 queda indeterminado. WS-02 corresponde a una migración autorizada dentro del escenario. En un entorno real habría que contrastar esa autorización antes de cerrar el candidato. El [informe](02-accesos-remotos/Informe.md) recoge los siguientes pasos.
+
 ## Reproducir
 
 Para el primer caso, usa PowerShell 7 y sigue su página. Para el segundo, desde la raíz
