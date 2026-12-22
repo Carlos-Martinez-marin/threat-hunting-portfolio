@@ -2,7 +2,7 @@
 
 ## Hipótesis
 
-Una secuencia de tres o más fallos y un inicio correcto de tipo 10, para la misma cuenta, equipo y dirección de origen en diez minutos, merece revisión. El umbral es una decisión didáctica. Una coincidencia no demuestra una cuenta comprometida.
+Una secuencia de tres o más fallos y un inicio correcto de tipo 10, para la misma cuenta, equipo y dirección de origen en diez minutos, merece revisión. El umbral se fijó para el escenario y requiere ajuste según el entorno. Una coincidencia no demuestra una cuenta comprometida.
 
 ## Datos y alcance
 
@@ -46,3 +46,4 @@ Este filtro no cubre intentos distribuidos entre IP, cuentas o equipos. Una dire
 - [Microsoft · Evento 4625](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625)
 - [Microsoft · Esquema SecurityEvent](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityevent)
 - [RFC 5737 · Rangos IPv4 de documentación](https://www.rfc-editor.org/rfc/rfc5737)
+
