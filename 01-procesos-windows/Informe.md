@@ -35,6 +35,7 @@ La evidencia reducida justifica revisar los candidatos y solicitar contexto. No 
 - [Microsoft, eventos Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 - [Microsoft, esquema DeviceProcessEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table)
 
-## Participación
+## Preparación y validación
 
-Informe inicial y scripts preparados con asistencia de IA. La revisión personal, la ejecución local y la explicación oral del análisis quedan por completar por el alumno.
+El informe y los scripts se prepararon con asistencia de IA. Las comprobaciones locales se reproducen con los comandos del README. La interpretación queda limitada a los campos del extracto.
+
