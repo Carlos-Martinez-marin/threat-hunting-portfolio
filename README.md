@@ -21,10 +21,8 @@ Tres laboratorios sobre telemetría de Windows y validación de consultas. Cada 
 | Competencia | Dónde comprobarla | Alcance |
 |---|---|---|
 | Formular hipótesis y correlacionar eventos | [Informe de procesos](01-procesos-windows/Informe.md) y [de accesos](02-accesos-remotos/Informe.md) | Se documentan candidatos y datos que faltan para confirmarlos. |
-| Revisar resultados de consultas con IA | [Laboratorio 03](03-validacion-kql-ia/README.md) | Ejercicio de revisión de KQL sobre datos sintéticos. Falta ejecutarla en Defender o Sentinel. |
+| Revisar resultados de consultas con IA | [Laboratorio 03](03-validacion-kql-ia/README.md) | Revisión técnica de KQL sobre datos sintéticos. Falta ejecutarla en Defender o Sentinel. |
 | Reproducir comprobaciones | [Instrucciones y pruebas](#reproducir) | Los scripts se prueban localmente con los datos del repositorio. |
-
-
 
 ## Decisiones de análisis
 
@@ -48,7 +46,7 @@ python -m unittest -v
 python generar_lab.py --check
 ~~~
 
-Lee primero el ejercicio y revisa la consulta antes de abrir la revisión de referencia.
+El [laboratorio 03](03-validacion-kql-ia/README.md) documenta los [criterios de validación](03-validacion-kql-ia/Criterios-validacion.md) y la consulta revisada.
 
 Cada caso incluye consultas propuestas en KQL y documentación de sus límites. Las consultas aún no se han ejecutado en Microsoft Defender o Sentinel. Las pruebas locales validan los scripts con los datos incluidos.
 
