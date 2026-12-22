@@ -4,26 +4,27 @@
 
 # Threat Hunting Portfolio
 
-Dos investigaciones reproducibles para aprender análisis defensivo. Incluyen hipótesis, consultas, pruebas y límites de la evidencia. Se han preparado con asistencia de IA y revisión mediante pruebas locales. No representan incidentes de clientes ni experiencia profesional acreditada.
+Dos investigaciones formativas sobre telemetría de Windows. Cada caso plantea una hipótesis, identifica candidatos y documenta qué información falta antes de confirmar un incidente.
 
-| Caso | Datos | Resultado |
+![Flujo de investigación](flujo.svg)
+
+## Casos
+
+| Caso | Evidencia y resultado | Decisión pendiente |
 |---|---|---|
-| [01 · Procesos Windows](01-procesos-windows/README.md) | Metadatos reducidos de una simulación pública de OTRF | Dos candidatos de creación de procesos entre 884 eventos. El extracto no permite confirmar intención ni identidad del proceso padre. |
-| [02 · Accesos remotos](02-accesos-remotos/README.md) | Eventos sintéticos de inicio de sesión | Dos secuencias candidatas. Una tiene una explicación administrativa definida en el escenario. |
+| [01 · Procesos Windows](01-procesos-windows/README.md) | 884 eventos de una simulación pública de OTRF. Dos relaciones de procesos cumplen el filtro. | El extracto no incluye comandos, equipo ni usuario. Hace falta contexto para evaluar la intención. |
+| [02 · Accesos remotos](02-accesos-remotos/README.md) | Dos secuencias candidatas en datos sintéticos. Una tiene una explicación administrativa definida en el escenario. | Comprobar origen, autorización y actividad posterior en el caso sin resolver. |
 
-## Inicio rápido
+## Reproducir
 
-Para el primer caso, usa PowerShell 7 y sigue las instrucciones de su README. Para el segundo, desde la raíz del repositorio ejecuta
+Para el primer caso, usa PowerShell 7 y sigue su página. Para el segundo, desde la raíz
 
 ~~~sh
 python 02-accesos-remotos/hunt.py
 python -m unittest discover -s 02-accesos-remotos -p "test_*.py"
 ~~~
 
-Los scripts solo leen archivos locales. No necesitan acceso a sistemas corporativos.
+Cada caso incluye consultas propuestas en KQL y documentación de sus límites. Las consultas aún no se han ejecutado en Microsoft Defender o Sentinel. Las pruebas locales validan los scripts con los datos incluidos.
 
-## Alcance
+Los ejercicios se prepararon con asistencia de IA. La muestra pública tiene su procedencia y licencia en el caso 01. Los datos del caso 02 son ficticios y los resultados no representan incidentes de clientes.
 
-Las consultas KQL son propuestas para adaptar al entorno correspondiente. Se han revisado contra la documentación de campos, pero no se han ejecutado en Microsoft Defender o Sentinel. Las pruebas locales validan la lógica de los scripts con los datos incluidos. No miden la eficacia en una red empresarial.
-
-Cada informe distingue observaciones, hipótesis y datos pendientes. La procedencia y licencia de los datos públicos figuran en el caso 01. Los datos del caso 02 son ficticios.
