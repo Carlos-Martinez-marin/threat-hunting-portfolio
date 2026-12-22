@@ -16,6 +16,16 @@ Tres laboratorios sobre telemetría de Windows y validación de consultas. Cada 
 | [02 · Accesos remotos](02-accesos-remotos/README.md) | Dos secuencias candidatas en datos sintéticos. Una tiene una explicación administrativa definida en el escenario. | Comprobar origen, autorización y actividad posterior en el caso sin resolver. |
 | [03 · Validación de KQL con IA](03-validacion-kql-ia/README.md) | Datos sintéticos de procesos y red. | Revisar una propuesta de consulta, comprobar identificadores y justificar los límites de la correlación. |
 
+## Competencias y evidencias
+
+| Competencia | Dónde comprobarla | Alcance |
+|---|---|---|
+| Formular hipótesis y correlacionar eventos | [Informe de procesos](01-procesos-windows/Informe.md) y [de accesos](02-accesos-remotos/Informe.md) | Se documentan candidatos y datos que faltan para confirmarlos. |
+| Revisar resultados de consultas con IA | [Laboratorio 03](03-validacion-kql-ia/README.md) | Ejercicio de revisión de KQL sobre datos sintéticos. Falta ejecutarla en Defender o Sentinel. |
+| Reproducir comprobaciones | [Instrucciones y pruebas](#reproducir) | Los scripts se prueban localmente con los datos del repositorio. |
+
+
+
 ## Decisiones de análisis
 
 - **Procesos Windows** · Las dos coincidencias comparten nombres de proceso y son cercanas en el tiempo. Falta el identificador de instancia del padre para confirmar un único árbol. El [informe](01-procesos-windows/Informe.md) detalla la evidencia solicitada.
