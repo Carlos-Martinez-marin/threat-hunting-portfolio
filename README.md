@@ -4,7 +4,7 @@
 
 # Threat Hunting Portfolio
 
-Dos investigaciones formativas sobre telemetría de Windows. Cada caso plantea una hipótesis, identifica candidatos y documenta qué información falta antes de confirmar un incidente.
+Dos investigaciones sobre telemetría de Windows. Cada caso plantea una hipótesis, identifica candidatos y documenta qué información falta antes de confirmar un incidente.
 
 ![Flujo de investigación](flujo.svg)
 
@@ -26,5 +26,6 @@ python -m unittest discover -s 02-accesos-remotos -p "test_*.py"
 
 Cada caso incluye consultas propuestas en KQL y documentación de sus límites. Las consultas aún no se han ejecutado en Microsoft Defender o Sentinel. Las pruebas locales validan los scripts con los datos incluidos.
 
-Los ejercicios se prepararon con asistencia de IA. La muestra pública tiene su procedencia y licencia en el caso 01. Los datos del caso 02 son ficticios y los resultados no representan incidentes de clientes.
+El análisis y los scripts se prepararon con asistencia de IA. La muestra pública tiene su procedencia y licencia en el caso 01. Los datos del caso 02 son ficticios y los resultados no representan incidentes de clientes.
+
 
