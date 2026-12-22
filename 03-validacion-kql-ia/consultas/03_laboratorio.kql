@@ -1,0 +1,44 @@
+// Datos sintéticos. Ventana fija para que el ejemplo sea reproducible.
+let SampleProcesses = datatable(Timestamp:datetime, DeviceId:string, DeviceName:string, FileName:string, ProcessId:long, ProcessUniqueId:string, ProcessCreationTime:datetime, ActionType:string)[
+    datetime(2026-12-20T10:00:00Z), "D-A", "PC-ADM-02", "powershell.exe", 5210, "p-old", datetime(2026-12-20T10:00:00Z), "ProcessCreated",
+    datetime(2026-12-20T10:15:00Z), "D-A", "PC-ADM-02", "powershell.exe", 5210, "p-new", datetime(2026-12-20T10:15:00Z), "ProcessCreated",
+    datetime(2026-12-20T10:16:00Z), "D-B", "PC-LAB-01", "powershell.exe", 5210, "p-other", datetime(2026-12-20T10:16:00Z), "ProcessCreated",
+    datetime(2026-12-20T10:17:00Z), "D-A", "PC-ADM-02", "notepad.exe", 6000, "p-note", datetime(2026-12-20T10:17:00Z), "ProcessCreated",
+    datetime(2026-12-20T10:19:00Z), "D-A", "PC-ADM-02", "powershell.exe", 7000, "", datetime(2026-12-20T10:19:00Z), "ProcessCreated"
+];
+let SampleNetwork = datatable(EventKey:string, Timestamp:datetime, DeviceId:string, DeviceName:string, InitiatingProcessId:long, InitiatingProcessUniqueId:string, RemoteIP:string, RemotePort:long, ActionType:string)[
+    "N1", datetime(2026-12-20T10:02:00Z), "D-A", "PC-ADM-02", 5210, "p-old", "203.0.113.10", 443, "ConnectionSuccess",
+    "N2", datetime(2026-12-20T10:18:00Z), "D-A", "PC-ADM-02", 5210, "p-new", "198.51.100.20", 443, "ConnectionSuccess",
+    "N3", datetime(2026-12-20T10:19:00Z), "D-B", "PC-LAB-01", 5210, "p-other", "192.0.2.30", 443, "ConnectionSuccess",
+    "N4", datetime(2026-12-20T10:20:00Z), "D-A", "PC-ADM-02", 6000, "p-note", "192.0.2.44", 443, "ConnectionSuccess",
+    "N5", datetime(2026-12-20T10:21:00Z), "D-A", "PC-ADM-02", 7000, "", "203.0.113.50", 443, "ConnectionSuccess",
+    "N6", datetime(2026-12-20T10:22:00Z), "D-A", "PC-ADM-02", 8000, "p-missing", "203.0.113.60", 443, "ConnectionSuccess",
+    "N7", datetime(2026-12-20T10:23:00Z), "D-A", "PC-ADM-02", 5210, "p-new", "198.51.100.21", 80, "ConnectionSuccess",
+    "N8", datetime(2026-12-20T10:24:00Z), "D-A", "PC-ADM-02", 5210, "p-new", "198.51.100.22", 443, "ConnectionFailed",
+    "N9", datetime(2026-12-20T10:25:00Z), "D-B", "PC-LAB-01", 5210, "p-new", "198.51.100.25", 443, "ConnectionSuccess",
+    "N10", datetime(2026-12-20T10:03:00Z), "D-A", "PC-ADM-02", 5210, "p-new", "203.0.113.70", 443, "ConnectionSuccess"
+];
+// Revisión de referencia. Pendiente de ejecución en un entorno Defender.
+// Propuesta educativa para Microsoft Defender XDR.
+// Verifica el esquema y los permisos antes de usarla en producción.
+let NetworkWindow = datetime(2026-12-19T00:00:00Z);
+let ProcessWindow = datetime(2026-12-18T00:00:00Z);
+let P = SampleProcesses
+| where Timestamp > ProcessWindow
+| where ActionType == "ProcessCreated"
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where isnotempty(DeviceId)
+| project DeviceId, ProcessKey=ProcessUniqueId, ProcessPid=ProcessId,
+          ProcessName=FileName, ProcessStart=ProcessCreationTime;
+let N = SampleNetwork
+| where Timestamp > NetworkWindow
+| where ActionType == "ConnectionSuccess" and RemotePort == 443
+| where isnotempty(DeviceId)
+| project EventKey, NetworkTime=Timestamp, DeviceId, DeviceName, NetworkKey=InitiatingProcessUniqueId,
+          NetworkPid=InitiatingProcessId, RemoteIP, RemotePort;
+N
+| where isnotempty(NetworkKey)
+| join kind=inner (P | where isnotempty(ProcessKey)) on DeviceId, $left.NetworkKey == $right.ProcessKey
+| where isnotnull(ProcessStart) and NetworkTime >= ProcessStart
+| project EventKey, NetworkTime, DeviceId, DeviceName, ProcessName, ProcessPid, ProcessKey, ProcessStart, RemoteIP, RemotePort
+| order by NetworkTime asc
