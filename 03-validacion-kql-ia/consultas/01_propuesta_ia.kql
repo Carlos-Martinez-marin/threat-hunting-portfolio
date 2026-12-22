@@ -1,0 +1,22 @@
+// Propuesta de IA simulada para revisar durante el ejercicio.
+// Propuesta educativa para Microsoft Defender XDR.
+// Verifica el esquema y los permisos antes de usarla en producción.
+let NetworkWindow = ago(1d);
+let ProcessWindow = ago(2d);
+let P = DeviceProcessEvents
+| where Timestamp > ProcessWindow
+| where ActionType == "ProcessCreated"
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where isnotempty(DeviceId)
+| project DeviceId, ProcessKey=ProcessUniqueId, ProcessPid=ProcessId,
+          ProcessName=FileName, ProcessStart=ProcessCreationTime;
+let N = DeviceNetworkEvents
+| where Timestamp > NetworkWindow
+| where ActionType == "ConnectionSuccess" and RemotePort == 443
+| where isnotempty(DeviceId)
+| project NetworkTime=Timestamp, DeviceId, DeviceName, NetworkKey=InitiatingProcessUniqueId,
+          NetworkPid=InitiatingProcessId, RemoteIP, RemotePort;
+N
+| join kind=inner (P) on DeviceId, $left.NetworkPid == $right.ProcessPid
+| project NetworkTime, DeviceId, DeviceName, ProcessName, ProcessPid, ProcessKey, ProcessStart, RemoteIP, RemotePort
+| order by NetworkTime asc
