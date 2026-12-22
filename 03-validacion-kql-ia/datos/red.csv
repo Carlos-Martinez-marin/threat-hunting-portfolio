@@ -1,0 +1,11 @@
+EventKey,Timestamp,DeviceId,DeviceName,InitiatingProcessId,InitiatingProcessUniqueId,RemoteIP,RemotePort,ActionType
+N1,2026-12-20T10:02:00Z,D-A,PC-ADM-02,5210,p-old,203.0.113.10,443,ConnectionSuccess
+N2,2026-12-20T10:18:00Z,D-A,PC-ADM-02,5210,p-new,198.51.100.20,443,ConnectionSuccess
+N3,2026-12-20T10:19:00Z,D-B,PC-LAB-01,5210,p-other,192.0.2.30,443,ConnectionSuccess
+N4,2026-12-20T10:20:00Z,D-A,PC-ADM-02,6000,p-note,192.0.2.44,443,ConnectionSuccess
+N5,2026-12-20T10:21:00Z,D-A,PC-ADM-02,7000,,203.0.113.50,443,ConnectionSuccess
+N6,2026-12-20T10:22:00Z,D-A,PC-ADM-02,8000,p-missing,203.0.113.60,443,ConnectionSuccess
+N7,2026-12-20T10:23:00Z,D-A,PC-ADM-02,5210,p-new,198.51.100.21,80,ConnectionSuccess
+N8,2026-12-20T10:24:00Z,D-A,PC-ADM-02,5210,p-new,198.51.100.22,443,ConnectionFailed
+N9,2026-12-20T10:25:00Z,D-B,PC-LAB-01,5210,p-new,198.51.100.25,443,ConnectionSuccess
+N10,2026-12-20T10:03:00Z,D-A,PC-ADM-02,5210,p-new,203.0.113.70,443,ConnectionSuccess
