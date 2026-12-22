@@ -1,0 +1,6 @@
+Timestamp,DeviceId,DeviceName,FileName,ProcessId,ProcessUniqueId,ProcessCreationTime,ActionType
+2026-12-20T10:00:00Z,D-A,PC-ADM-02,powershell.exe,5210,p-old,2026-12-20T10:00:00Z,ProcessCreated
+2026-12-20T10:15:00Z,D-A,PC-ADM-02,powershell.exe,5210,p-new,2026-12-20T10:15:00Z,ProcessCreated
+2026-12-20T10:16:00Z,D-B,PC-LAB-01,powershell.exe,5210,p-other,2026-12-20T10:16:00Z,ProcessCreated
+2026-12-20T10:17:00Z,D-A,PC-ADM-02,notepad.exe,6000,p-note,2026-12-20T10:17:00Z,ProcessCreated
+2026-12-20T10:19:00Z,D-A,PC-ADM-02,powershell.exe,7000,,2026-12-20T10:19:00Z,ProcessCreated
