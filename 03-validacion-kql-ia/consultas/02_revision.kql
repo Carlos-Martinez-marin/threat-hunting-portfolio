@@ -1,5 +1,5 @@
 // Revisión de referencia. Pendiente de ejecución en un entorno Defender.
-// Propuesta educativa para Microsoft Defender XDR.
+// Consulta propuesta para Microsoft Defender XDR.
 // Verifica el esquema y los permisos antes de usarla en producción.
 let NetworkWindow = ago(1d);
 let ProcessWindow = ago(2d);

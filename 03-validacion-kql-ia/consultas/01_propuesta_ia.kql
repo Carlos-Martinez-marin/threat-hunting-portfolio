@@ -1,5 +1,5 @@
-// Propuesta de IA simulada para revisar durante el ejercicio.
-// Propuesta educativa para Microsoft Defender XDR.
+// Propuesta inicial de IA simulada. No usar como detección operativa.
+// Consulta propuesta para Microsoft Defender XDR.
 // Verifica el esquema y los permisos antes de usarla en producción.
 let NetworkWindow = ago(1d);
 let ProcessWindow = ago(2d);

@@ -19,7 +19,7 @@ let SampleNetwork = datatable(EventKey:string, Timestamp:datetime, DeviceId:stri
     "N10", datetime(2026-12-20T10:03:00Z), "D-A", "PC-ADM-02", 5210, "p-new", "203.0.113.70", 443, "ConnectionSuccess"
 ];
 // Revisión de referencia. Pendiente de ejecución en un entorno Defender.
-// Propuesta educativa para Microsoft Defender XDR.
+// Consulta propuesta para Microsoft Defender XDR.
 // Verifica el esquema y los permisos antes de usarla en producción.
 let NetworkWindow = datetime(2026-12-19T00:00:00Z);
 let ProcessWindow = datetime(2026-12-18T00:00:00Z);
